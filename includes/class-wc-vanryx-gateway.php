@@ -85,7 +85,7 @@ class WC_Gateway_Vanryx extends WC_Payment_Gateway {
             'callback_url_display' => array(
                 'title'       => __('Callback URL', 'vanryx-woocommerce'),
                 'type'        => 'title',
-                'description' => '<code>' . WC()->api_request_url('vanryx') . '</code>',
+                'description' => '<code>' . esc_url(WC()->api_request_url('vanryx')) . '</code>',
             ),
             'lifetime' => array(
                 'title'       => __('Invoice Lifetime (minutes)', 'vanryx-woocommerce'),
@@ -124,7 +124,7 @@ class WC_Gateway_Vanryx extends WC_Payment_Gateway {
                 'type'        => 'checkbox',
                 'label'       => __('Enable logging', 'vanryx-woocommerce'),
                 'default'     => 'no',
-                'description' => sprintf(__('Log Vanryx events, such as webhooks, to <code>%s</code>', 'vanryx-woocommerce'), wc_get_log_file_path('vanryx-woocommerce')),
+                'description' => sprintf(__('Log Vanryx events, such as webhooks, to <code>%s</code>', 'vanryx-woocommerce'), esc_html(wc_get_log_file_path('vanryx-woocommerce'))),
             ),
         );
     }
@@ -187,19 +187,19 @@ class WC_Gateway_Vanryx extends WC_Payment_Gateway {
     public function handle_callback() {
         $token = isset($_GET['token']) ? sanitize_text_field($_GET['token']) : '';
         if ($token !== $this->callback_token) {
-            wp_die('Unauthorized', 'Unauthorized', array('response' => 401));
+            wp_die(esc_html__('Unauthorized', 'vanryx-woocommerce'), esc_html__('Unauthorized', 'vanryx-woocommerce'), array('response' => 401));
         }
 
         $payload = file_get_contents('php://input');
         $data    = json_decode($payload, true);
         if (empty($data)) {
-            wp_die('Empty Payload', 'Bad Request', array('response' => 400));
+            wp_die(esc_html__('Empty Payload', 'vanryx-woocommerce'), esc_html__('Bad Request', 'vanryx-woocommerce'), array('response' => 400));
         }
 
         $order = $this->get_order_from_data($data);
         if (!$order) {
             $this->log('Webhook received, but order not found.', 'error');
-            wp_die('Order not found', 'Not Found', array('response' => 404));
+            wp_die(esc_html__('Order not found', 'vanryx-woocommerce'), esc_html__('Not Found', 'vanryx-woocommerce'), array('response' => 404));
         }
 
         $this->process_webhook_event($order, $data);
