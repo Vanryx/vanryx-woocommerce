@@ -16,6 +16,8 @@ mkdir -p "$PLUGIN_NAME"
 # Copy files to the temporary directory
 cp vanryx-woocommerce.php "$PLUGIN_NAME/"
 cp README.md "$PLUGIN_NAME/"
+cp LICENSE "$PLUGIN_NAME/"
+cp readme.txt "$PLUGIN_NAME/"
 cp -r includes "$PLUGIN_NAME/"
 cp -r assets "$PLUGIN_NAME/"
 
