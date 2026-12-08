@@ -1,0 +1,17 @@
+# Mac OS X
+.DS_Store
+
+# IDE / Editor files
+.idea/
+*.iml
+*.swp
+*.swo
+
+# Build / Packaging artifacts
+*.zip
+vanryx-woocommerce/
+
+# Dependencies / Logs
+node_modules/
+vendor/
+*.log
