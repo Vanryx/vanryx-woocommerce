@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Vanryx WooCommerce Payment Gateway
+ * Plugin Name: Vanryx Crypto Payment Gateway
  * Plugin URI: https://github.com/vanryx/vanryx-woocommerce
  * Description: Accept payments via Vanryx in your WooCommerce store.
  * Version: 1.0.0

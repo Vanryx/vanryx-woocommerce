@@ -1,4 +1,4 @@
-# Vanryx WooCommerce Payment Gateway
+# Vanryx Crypto Payment Gateway
 
 Accept cryptocurrency and digital asset payments seamlessly in your WooCommerce store with Vanryx. Designed for high performance, modern architecture, and effortless integration.
 

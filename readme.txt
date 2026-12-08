@@ -1,4 +1,4 @@
-=== Vanryx WooCommerce Payment Gateway ===
+=== Vanryx Crypto Payment Gateway ===
 Contributors: vanryx
 Tags: cryptocurrency, crypto payments, bitcoin, usdt, payment gateway, woocommerce, no-kyc
 Requires at least: 5.8
@@ -47,13 +47,13 @@ Accept cryptocurrency and digital asset payments seamlessly in your WooCommerce 
 
 1. Select Plugin ZIP file and click Install Now (assets/screenshots/01-select-zip.png)
 2. Plugin installed and Activate Plugin screen (assets/screenshots/02-installed-activate.png)
-3. Installed plugins list showing Vanryx WooCommerce Payment Gateway (assets/screenshots/03-plugins-list.png)
+3. Installed plugins list showing Vanryx Crypto Payment Gateway (assets/screenshots/03-plugins-list.png)
 4. Vanryx gateway settings - top settings (assets/screenshots/04-gateway-settings-top.png)
 5. Vanryx gateway settings - bottom settings and webhook callback URL (assets/screenshots/05-gateway-settings-bottom.png)
 
 == Changelog ==
 
 = 1.0.0 =
-* Initial release of Vanryx WooCommerce Payment Gateway.
+* Initial release of Vanryx Crypto Payment Gateway.
 * Support for Checkout Blocks, Classic Checkout, and HPOS.
 * Secure webhook callback processing with overpayment detection, partial payment notes, and expiration handling.
