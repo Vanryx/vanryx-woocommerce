@@ -14,7 +14,7 @@
  * WC tested up to: 8.0
  * Requires Plugins: woocommerce
  *
- * Text Domain: vanryx-woocommerce
+ * Text Domain: vanryx-crypto-payment-gateway
  * Domain Path: /languages
  */
 
@@ -75,7 +75,7 @@ function vanryx_add_to_gateways($gateways) {
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'vanryx_gateway_action_links');
 
 function vanryx_gateway_action_links($links) {
-    $settings_link = '<a href="admin.php?page=wc-settings&tab=checkout&section=vanryx">' . __('Settings', 'vanryx-woocommerce') . '</a>';
+    $settings_link = '<a href="admin.php?page=wc-settings&tab=checkout&section=vanryx">' . __('Settings', 'vanryx-crypto-payment-gateway') . '</a>';
     array_unshift($links, $settings_link);
     return $links;
 }

@@ -57,7 +57,7 @@ final class WC_Vanryx_Blocks_Support extends AbstractPaymentMethodType {
 		);
 
 		if ( function_exists( 'wp_set_script_translations' ) ) {
-			wp_set_script_translations( 'vanryx-blocks-integration', 'vanryx-woocommerce' );
+			wp_set_script_translations( 'vanryx-blocks-integration', 'vanryx-crypto-payment-gateway' );
 		}
 
 		return [ 'vanryx-blocks-integration' ];
@@ -70,8 +70,8 @@ final class WC_Vanryx_Blocks_Support extends AbstractPaymentMethodType {
 	 */
 	public function get_payment_method_data() {
 		return [
-			'title'       => $this->get_setting( 'title', __( 'Vanryx', 'vanryx-woocommerce' ) ),
-			'description' => $this->get_setting( 'description', __( 'Pay securely with cryptocurrencies via Vanryx.', 'vanryx-woocommerce' ) ),
+			'title'       => $this->get_setting( 'title', __( 'Vanryx', 'vanryx-crypto-payment-gateway' ) ),
+			'description' => $this->get_setting( 'description', __( 'Pay securely with cryptocurrencies via Vanryx.', 'vanryx-crypto-payment-gateway' ) ),
 			'icon'        => plugins_url( 'assets/images/vanryx-icon.png', VANRYX_WC_PLUGIN_FILE ),
 			'supports'    => array_filter( $this->get_supported_features() ),
 		];

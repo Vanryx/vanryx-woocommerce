@@ -53,7 +53,7 @@ class Vanryx_API {
             return new WP_Error('vanryx_validation_error', implode('; ', $messages));
         }
 
-        $message = isset($body['message']) ? $body['message'] : __('Unknown error occurred with Vanryx API.', 'vanryx-woocommerce');
+        $message = isset($body['message']) ? $body['message'] : __('Unknown error occurred with Vanryx API.', 'vanryx-crypto-payment-gateway');
         return new WP_Error('vanryx_api_error', $message);
     }
 }
