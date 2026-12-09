@@ -43,7 +43,7 @@ function vanryx_gateway_init() {
     if (class_exists('Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType')) {
         require_once plugin_dir_path(__FILE__) . 'includes/class-wc-vanryx-blocks-support.php';
         add_action('woocommerce_blocks_payment_method_type_registration', function($payment_method_registry) {
-            $payment_method_registry->register(new WC_Vanryx_Blocks_Support());
+            $payment_method_registry->register(new Vanryx_WC_Blocks_Support());
         });
     }
 }
@@ -65,7 +65,7 @@ add_action('before_woocommerce_init', function() {
  * @return array
  */
 function vanryx_add_to_gateways($gateways) {
-    $gateways[] = 'WC_Gateway_Vanryx';
+    $gateways[] = 'Vanryx_WC_Gateway';
     return $gateways;
 }
 

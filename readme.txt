@@ -1,8 +1,8 @@
 === Vanryx Crypto Payment Gateway ===
 Contributors: vanryx
-Tags: cryptocurrency, crypto payments, bitcoin, usdt, payment gateway, woocommerce, no-kyc
+Tags: cryptocurrency, payment-gateway, woocommerce, no-kyc, bitcoin
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later

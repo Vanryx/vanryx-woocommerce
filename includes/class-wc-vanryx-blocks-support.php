@@ -4,7 +4,7 @@ use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodTyp
 /**
  * Vanryx Blocks Support
  */
-final class WC_Vanryx_Blocks_Support extends AbstractPaymentMethodType {
+final class Vanryx_WC_Blocks_Support extends AbstractPaymentMethodType {
 
 	/**
 	 * Payment method name defined by the gateway.
@@ -88,7 +88,7 @@ final class WC_Vanryx_Blocks_Support extends AbstractPaymentMethodType {
 	 * Get supported features.
 	 */
 	public function get_supported_features() {
-		$gateway = new WC_Gateway_Vanryx();
+		$gateway = new Vanryx_WC_Gateway();
 		return $gateway->supports;
 	}
 }

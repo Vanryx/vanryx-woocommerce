@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WC_Gateway_Vanryx extends WC_Payment_Gateway {
+class Vanryx_WC_Gateway extends WC_Payment_Gateway {
 
     public function __construct() {
         $this->id                 = 'vanryx';
@@ -124,100 +124,25 @@ class WC_Gateway_Vanryx extends WC_Payment_Gateway {
                 'type'        => 'checkbox',
                 'label'       => __('Enable logging', 'vanryx-crypto-payment-gateway'),
                 'default'     => 'no',
+                /* translators: %s: log file path */
                 'description' => sprintf(__('Log Vanryx events, such as webhooks, to <code>%s</code>', 'vanryx-crypto-payment-gateway'), esc_html(wc_get_log_file_path('vanryx-crypto-payment-gateway'))),
             ),
         );
     }
-
-    /**
-     * Process the payment and return the result
-     *
-     * @param int $order_id
-     * @return array
-     */
-    public function process_payment($order_id) {
-        $order = wc_get_order($order_id);
-        $api   = new Vanryx_API($this->api_key);
-
-        $callback_url = add_query_arg('token', $this->callback_token, WC()->api_request_url('vanryx'));
-
-        $args = array(
-            'amount'              => (string) wc_format_decimal($order->get_total(), 2),
-            'currency'            => $order->get_currency(),
-            'order_id'            => (string) $order->get_id(),
-            'callback_url'        => $callback_url,
-            'return_url'          => $this->get_return_url($order),
-            'description'         => get_bloginfo('name') . ' - Order #' . $order->get_order_number(),
-            'email'               => $order->get_billing_email(),
-            'lifetime'            => (int) $this->lifetime,
-            'fee_paid_by_payer'   => (int) $this->fee_paid_by_payer,
-            'under_paid_coverage' => (int) $this->under_paid_coverage,
-        );
-
-        $this->log('Creating invoice for order #' . $order->get_id() . '. Return URL: ' . $args['return_url']);
-
-        $response = $api->create_invoice($args);
-
-        if (is_wp_error($response)) {
-            wc_add_notice($response->get_error_message(), 'error');
-            return array('result' => 'fail');
-        }
-
-        if (isset($response['data']['payment_url'])) {
-            $payment_url = $response['data']['payment_url'];
-            $invoice_id  = isset($response['data']['id']) ? $response['data']['id'] : '';
-
-            $order->update_meta_data('_vanryx_invoice_id', $invoice_id);
-            $order->set_status('pending', __('Awaiting Vanryx payment.', 'vanryx-crypto-payment-gateway'));
-            $order->save();
-
-            return array(
-                'result'   => 'success',
-                'redirect' => $payment_url,
-            );
-        }
-
-        wc_add_notice(__('Failed to create Vanryx invoice. Please try again.', 'vanryx-crypto-payment-gateway'), 'error');
-        return array('result' => 'fail');
-    }
-
+...
     /**
      * Handle Webhook Callback
      */
     public function handle_callback() {
-        $token = isset($_GET['token']) ? sanitize_text_field($_GET['token']) : '';
+        $token = isset($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
         if ($token !== $this->callback_token) {
             wp_die(esc_html__('Unauthorized', 'vanryx-crypto-payment-gateway'), esc_html__('Unauthorized', 'vanryx-crypto-payment-gateway'), array('response' => 401));
         }
-
-        $payload = file_get_contents('php://input');
-        $data    = json_decode($payload, true);
-        if (empty($data)) {
-            wp_die(esc_html__('Empty Payload', 'vanryx-crypto-payment-gateway'), esc_html__('Bad Request', 'vanryx-crypto-payment-gateway'), array('response' => 400));
-        }
-
-        $order = $this->get_order_from_data($data);
-        if (!$order) {
-            $this->log('Webhook received, but order not found.', 'error');
-            wp_die(esc_html__('Order not found', 'vanryx-crypto-payment-gateway'), esc_html__('Not Found', 'vanryx-crypto-payment-gateway'), array('response' => 404));
-        }
-
-        $this->process_webhook_event($order, $data);
-        status_header(200);
-        exit;
-    }
-
-    private function get_order_from_data($data) {
-        $order_id = $data['order_id'] ?? $data['data']['order_id'] ?? null;
-        if (is_string($order_id) && strpos($order_id, 'Order-') === 0) {
-            $order_id = str_replace('Order-', '', $order_id);
-        }
-        
-        $order = $order_id ? wc_get_order($order_id) : null;
-        
+...
         if (!$order) {
             $track_id = $data['track_id'] ?? $data['data']['track_id'] ?? null;
             if ($track_id) {
+                // Look up order by track_id meta
                 $orders = wc_get_orders(array('meta_key' => '_vanryx_track_id', 'meta_value' => $track_id, 'limit' => 1));
                 if (!empty($orders)) $order = $orders[0];
             }
