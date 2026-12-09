@@ -134,8 +134,7 @@ class Vanryx_WC_Gateway extends WC_Payment_Gateway {
      * Handle Webhook Callback
      */
     public function handle_callback() {
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $token = isset($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
+        $token = isset($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if ($token !== $this->callback_token) {
             wp_die(esc_html__('Unauthorized', 'vanryx-crypto-payment-gateway'), esc_html__('Unauthorized', 'vanryx-crypto-payment-gateway'), array('response' => 401));
         }
@@ -144,8 +143,7 @@ class Vanryx_WC_Gateway extends WC_Payment_Gateway {
             $track_id = $data['track_id'] ?? $data['data']['track_id'] ?? null;
             if ($track_id) {
                 // Look up order by track_id meta
-                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-                $orders = wc_get_orders(array('meta_key' => '_vanryx_track_id', 'meta_value' => $track_id, 'limit' => 1));
+                $orders = wc_get_orders(array('meta_key' => '_vanryx_track_id', 'meta_value' => $track_id, 'limit' => 1)); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value
                 if (!empty($orders)) $order = $orders[0];
             }
         }
