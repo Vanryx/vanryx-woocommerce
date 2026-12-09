@@ -1,6 +1,6 @@
 === Vanryx Crypto Payment Gateway ===
 Contributors: vanryx
-Tags: cryptocurrency, payment-gateway, woocommerce, no-kyc, bitcoin
+Tags: cryptocurrency, crypto payments, bitcoin, usdt, payment gateway
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -21,6 +21,11 @@ Accept cryptocurrency and digital asset payments seamlessly in your WooCommerce 
 - **WooCommerce Blocks & Classic Support**: Fully compatible with both the modern WooCommerce Checkout Blocks and traditional Classic Checkout.
 - **HPOS Ready**: Fully optimized for High-Performance Order Storage (HPOS).
 - **Robust Webhook Handling**: Secure token-verified webhook callbacks with automated order status synchronization, overpayment detection, and expiration handling.
+
+== External services ==
+This plugin uses the Vanryx API (`https://api.vanryx.com/api/v1`) to create payment invoices and handle callbacks. When a user checks out, the order details (including amounts and currencies) are sent to Vanryx to generate a payment request. Webhooks are used to securely update the WooCommerce order status once payment is confirmed.
+
+Please review the Vanryx Terms of Service and Privacy Policy at `https://vanryx.com` for details on how data is handled.
 
 == Installation ==
 

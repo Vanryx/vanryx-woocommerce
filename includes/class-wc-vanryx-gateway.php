@@ -151,8 +151,16 @@ class Vanryx_WC_Gateway extends WC_Payment_Gateway {
     }
 
     private function process_webhook_event($order, $data) {
-        $event = $data['event'] ?? $data['status'] ?? '';
-        $track_id = $data['track_id'] ?? $data['data']['track_id'] ?? '';
+        $raw_body = file_get_contents('php://input');
+        $data = json_decode($raw_body, true);
+        if (empty($data)) {
+            $this->log('Webhook: No payload received.');
+            wp_die('No payload', 'Webhook', array('response' => 400));
+        }
+
+        // Sanitize data
+        $event      = sanitize_text_field($data['event'] ?? $data['status'] ?? '');
+        $track_id   = sanitize_text_field($data['track_id'] ?? $data['data']['track_id'] ?? '');
         
         if ($event === 'transaction.pending') {
             $this->add_note_idempotent($order, __('Vanryx: Payment pending.', 'vanryx-crypto-payment-gateway'));
@@ -162,7 +170,8 @@ class Vanryx_WC_Gateway extends WC_Payment_Gateway {
         $amount_paid = $this->normalize_decimal($data['amount_paid'] ?? $data['data']['amount_paid'] ?? 0);
         $amount_due  = $this->normalize_decimal($data['amount_due'] ?? $data['data']['amount_due'] ?? 0);
         $excess      = $this->normalize_decimal($data['excess_amount'] ?? $data['data']['excess_amount'] ?? 0);
-        $currency    = $data['currency'] ?? $data['data']['currency'] ?? $order->get_currency();
+        $currency    = sanitize_key($data['currency'] ?? $data['data']['currency'] ?? $order->get_currency());
+        $invoice_status = sanitize_text_field($data['invoice_status'] ?? '');
 
         $order->update_meta_data('_vanryx_track_id', $track_id);
         $order->update_meta_data('_vanryx_amount_paid', $amount_paid);
@@ -174,8 +183,8 @@ class Vanryx_WC_Gateway extends WC_Payment_Gateway {
                 $order->update_status('cancelled', __('Vanryx: Payment window expired.', 'vanryx-crypto-payment-gateway'));
                 $order->update_meta_data('_vanryx_expired_at', time());
             }
-        } elseif ($event === 'transaction.confirmed' || $data['invoice_status'] === 'Overpaid' || $data['invoice_status'] === 'Confirmed') {
-            if ($excess > 0 || $data['invoice_status'] === 'Overpaid') {
+        } elseif ($event === 'transaction.confirmed' || $invoice_status === 'Overpaid' || $invoice_status === 'Confirmed') {
+            if ($excess > 0 || $invoice_status === 'Overpaid') {
                 $order->update_meta_data('_vanryx_excess_amount', $excess);
                 /* translators: 1: amount paid, 2: currency, 3: amount due, 4: currency */
                 $this->add_note_idempotent($order, sprintf(__('Vanryx: Overpayment detected. Paid: %1$s %2$s. Due: %3$s %4$s.', 'vanryx-crypto-payment-gateway'), $amount_paid, $currency, $amount_due, $currency));
