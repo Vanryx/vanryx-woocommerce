@@ -15,7 +15,6 @@
  * Requires Plugins: woocommerce
  *
  * Text Domain: vanryx-crypto-payment-gateway
- * Domain Path: /languages
  */
 
 if (!defined('ABSPATH')) {
